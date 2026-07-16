@@ -1,0 +1,317 @@
+# ============================================
+# Terraform .gitignore
+# Mejores prácticas de seguridad
+# ============================================
+
+# ============================================
+# TERRAFORM - Archivos de estado y caché
+# ============================================
+
+# Estado local de Terraform (contiene datos sensibles)
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+
+# Directorio de caché de Terraform
+.terraform/
+
+# Archivos de plan (pueden contener secretos)
+*.tfplan
+*.plan
+*.out
+tfplan
+plan.out
+
+# Archivos de crash log
+crash.log
+crash.*.log
+
+# ============================================
+# TERRAFORM - Variables y secretos
+# ============================================
+
+# Archivos de variables con secretos
+# (NUNCA subir credenciales a Git)
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+!*.tfvars.template
+!example.tfvars
+!terraform.tfvars.example
+
+# Variables de entorno locales
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Archivos de secretos
+secrets.tf
+*secret*
+*secrets*
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+
+# Service accounts y credenciales de cloud
+*-credentials.json
+*-service-account.json
+service-account*.json
+credentials*.json
+gcp-*.json
+aws-*.json
+
+# Tokens y API keys
+*.token
+*api_key*
+*apikey*
+
+# ============================================
+# TERRAFORM - Archivos generados
+# ============================================
+
+# Archivos de override (configuración local)
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Archivos de backend generados
+.terraform.lock.hcl
+
+# Terraform CLI configuration
+.terraformrc
+terraform.rc
+
+# ============================================
+# HERRAMIENTAS RELACIONADAS
+# ============================================
+
+# Terragrunt
+.terragrunt-cache/
+terragrunt-debug.tfvars.json
+
+# Terraform Cloud/Enterprise
+.terraform.d/
+
+# Infracost
+.infracost/
+
+# tfsec
+.tfsec/
+
+# Checkov
+.checkov/
+
+# ============================================
+# EDITORES E IDEs
+# ============================================
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# JetBrains IDEs (IntelliJ, PyCharm, etc.)
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Vim
+*.swp
+*.swo
+*.swn
+*~
+.netrwhist
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Atom
+.atom/
+
+# Notepad++
+*.bak
+
+# ============================================
+# SISTEMAS OPERATIVOS
+# ============================================
+
+# ----- macOS -----
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+.AppleDouble
+.LSOverride
+.fseventsd
+.TemporaryItems
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Thumbnails
+Icon
+
+# Files that might appear on external disk
+.DocumentRevisions-V100
+.fseventsd
+.TemporaryItems
+.VolumeIcon.icns
+
+# ----- Windows -----
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+
+# Dump files
+*.stackdump
+
+# Folder config files
+[Dd]esktop.ini
+
+# Recycle Bin used on file shares
+$RECYCLE.BIN/
+
+# Windows shortcuts
+*.lnk
+
+# Windows Installer files
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+
+# ----- Linux -----
+*~
+.nfs*
+.fuse_hidden*
+.directory
+.Trash-*
+
+# ============================================
+# LOGS Y ARCHIVOS TEMPORALES
+# ============================================
+
+# Logs
+*.log
+logs/
+log/
+
+# Archivos temporales
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# Cache
+cache/
+.cache/
+
+# ============================================
+# DOCUMENTACIÓN Y ASSETS GENERADOS
+# ============================================
+
+# terraform-docs (si se genera automáticamente)
+# Descomenta si usas terraform-docs y no quieres versionar
+# TERRAFORM_DOCS.md
+
+# Diagramas generados
+*.png.bak
+*.svg.bak
+
+# ============================================
+# CI/CD - Archivos locales de testing
+# ============================================
+
+# Archivos de test locales
+.test/
+test-results/
+coverage/
+
+# GitHub Actions (archivos locales de debug)
+.act/
+
+# ============================================
+# CONTENEDORES Y VIRTUALIZACIÓN
+# ============================================
+
+# Docker
+.docker/
+
+# Vagrant
+.vagrant/
+
+# ============================================
+# LENGUAJES DE PROGRAMACIÓN (scripts auxiliares)
+# ============================================
+
+# Python (scripts de automatización)
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+ENV/
+env/
+.env/
+
+# Node.js (si usas CDK for Terraform)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm/
+
+# Go (providers locales)
+vendor/
+*.exe
+*.exe~
+*.dll
+*.dylib
+
+# ============================================
+# NOTAS IMPORTANTES DE SEGURIDAD
+# ============================================
+#
+# 1. NUNCA subas archivos .tfstate a Git
+#    - Contienen datos sensibles en texto plano
+#    - Usa backends remotos (S3, GCS, Azure Blob)
+#
+# 2. NUNCA subas archivos terraform.tfvars con secretos
+#    - Usa variables de entorno (TF_VAR_*)
+#    - Usa gestores de secretos (Vault, AWS Secrets Manager)
+#
+# 3. Revisa siempre antes de hacer commit:
+#    $ git status
+#    $ git diff --staged
+#
+# 4. Considera usar herramientas de escaneo:
+#    - git-secrets
+#    - trufflehog
+#    - gitleaks
+#    - tfsec
+#
+# 5. Configura pre-commit hooks para prevenir leaks
+#
+# ============================================
